@@ -3,76 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org;">
-<title>Mausam Dashboard — India</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; connect-src 'self' https://api.open-meteo.com https://air-quality-api.open-meteo.com; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org;">
+<title>Vayu — Mumbai air quality forecast</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="app">
-  <aside class="side">
-    <div class="hero-card">
-      <div class="hero-city" id="heroCity">Delhi</div>
-      <div class="hero-country" id="heroCountry">India</div>
-      <div class="hero-pill" id="heroPill">—</div>
-      <div class="hero-temp" id="heroTemp">--°</div>
+  <aside class="rail">
+    <div class="brand">
+      <h1>Vayu</h1>
+      <p>Mumbai air quality forecast</p>
     </div>
-    <div class="recent" id="recent"></div>
-    <nav class="cities" id="cities"></nav>
+    <nav class="citylist" id="cityList" aria-label="Cities"></nav>
+    <div class="railfoot">
+      Data: Open-Meteo / CAMS<br>
+      Model: XGBoost, +24h PM<sub>2.5</sub><br>
+      <span class="sdg">SDG 11.6 · SDG 3</span>
+    </div>
   </aside>
 
   <main class="main">
-    <div class="search-row">
-      <input id="searchInput" type="text" placeholder="Search Indian city…" autocomplete="off" aria-label="Search Indian city">
-      <button id="searchBtn">Search</button>
-      <div id="suggestions" class="suggestions" role="listbox" aria-label="City suggestions"></div>
-    </div>
-
-    <section class="panel report">
-      <h2>Local Weather Report</h2>
-      <div class="report-body">
-        <div class="report-icon" id="reportIcon"></div>
-        <div>
-          <div class="report-day" id="reportDay">—</div>
-          <div class="report-temp" id="reportTemp">--°</div>
-          <div class="report-feels" id="reportFeels">Feels like --°</div>
-        </div>
+    <section class="hero">
+      <div>
+        <div class="hero-city" id="heroCity">—</div>
+        <div class="hero-origin" id="heroOrigin">loading…</div>
+      </div>
+      <div class="hero-aqi">
+        <div class="aqi-num" id="heroAqi">--</div>
+        <div class="aqi-pill" id="heroCat">—</div>
       </div>
     </section>
 
-    <section class="grid4">
-      <div class="panel card"><span>Temperature</span><b id="cTemp">--°</b></div>
-      <div class="panel card"><span>Humidity</span><b id="cHum">--%</b></div>
-      <div class="panel card"><span>Wind</span><b id="cWind">-- km/h</b></div>
-      <div class="panel card"><span>Feels like</span><b id="cFeels">--°</b></div>
-    </section>
-
-    <section class="grid4">
-      <div class="panel card"><span>UV Index</span><b id="cUv">--</b></div>
-      <div class="panel card"><span>Air Quality (US AQI)</span><b id="cAqi">--</b></div>
-      <div class="panel card"><span>Sunrise</span><b id="cSunrise">--</b></div>
-      <div class="panel card"><span>Sunset</span><b id="cSunset">--</b></div>
+    <section class="cards">
+      <div class="card"><span>PM<sub>2.5</sub> now</span><b id="cPm">--</b><small>µg/m³</small></div>
+      <div class="card"><span>Peak next 24h</span><b id="cPeak">--</b><small id="cPeakTime">--</small></div>
+      <div class="card"><span>Best outdoor window</span><b id="cBest">--</b><small id="cBestRange">--</small></div>
+      <div class="card"><span>Weather now</span><b id="cWx">--</b><small id="cWxDetail">--</small></div>
     </section>
 
     <section class="panel">
-      <h2>Rain Chance Next 7 Days</h2>
-      <div class="rainbars" id="rainBars"></div>
+      <h2>72h observed &middot; 48h forecast <span class="hint" id="chartHint"></span></h2>
+      <div class="chartwrap"><canvas id="chart" aria-label="Observed and forecast PM2.5"></canvas></div>
     </section>
 
-    <section class="panel" id="mapPanel">
-      <h2>India Map</h2>
+    <div class="split">
+      <section class="panel advisory">
+        <h2>What to do in the next 24h</h2>
+        <div class="adv-level" id="advLevel">—</div>
+        <p class="adv-text" id="advText"></p>
+        <div class="adv-forecast" id="advForecast"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Model performance <span class="hint">holdout year</span></h2>
+        <table class="perf" id="perfTable"></table>
+        <div class="imp" id="impList"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>City map</h2>
       <div id="map"></div>
     </section>
-
-    <section class="panel">
-      <h2>7-Day Forecast</h2>
-      <div class="days" id="days"></div>
-    </section>
-
-    <div id="errorBox" class="error hidden" role="alert"></div>
-    <div id="skeleton" class="skeleton hidden" role="status" aria-live="polite">Loading weather…</div>
   </main>
 </div>
+
+<script src="https://unpkg.com/chart.js@4.4.1/dist/chart.umd.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js"></script>
 </body>

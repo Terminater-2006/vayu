@@ -1,0 +1,356 @@
+{
+  "generated_at": "2026-12-15T08:56:23+00:00",
+  "target": "pm2_5",
+  "unit": "ug/m3",
+  "cities": [
+    "Delhi",
+    "Mumbai",
+    "Navi Mumbai",
+    "Pune",
+    "Thane"
+  ],
+  "train_span": [
+    "2023-01-01",
+    "2025-12-31"
+  ],
+  "holdout_span": [
+    "2026-01-01",
+    "2026-12-14"
+  ],
+  "primary_horizon_hours": 24,
+  "rows_total": 173280,
+  "h24": {
+    "n": 41640,
+    "n_baseline_rows": 41640,
+    "xgboost": {
+      "mae": 11.41,
+      "rmse": 18.5
+    },
+    "baselines": {
+      "persistence": {
+        "mae": 12.61,
+        "rmse": 21.1
+      },
+      "seasonal_weekly": {
+        "mae": 19.39,
+        "rmse": 30.83
+      },
+      "rolling24": {
+        "mae": 14.89,
+        "rmse": 23.65
+      }
+    },
+    "skill_vs_persistence_pct": 9.5
+  },
+  "horizons": {
+    "1": {
+      "n_test": 41755,
+      "mae": 4.42,
+      "rmse": 7.99
+    },
+    "2": {
+      "n_test": 41750,
+      "mae": 5.95,
+      "rmse": 10.24
+    },
+    "3": {
+      "n_test": 41745,
+      "mae": 7.16,
+      "rmse": 12.12
+    },
+    "4": {
+      "n_test": 41740,
+      "mae": 8.05,
+      "rmse": 13.58
+    },
+    "5": {
+      "n_test": 41735,
+      "mae": 8.77,
+      "rmse": 14.89
+    },
+    "6": {
+      "n_test": 41730,
+      "mae": 9.2,
+      "rmse": 15.56
+    },
+    "7": {
+      "n_test": 41725,
+      "mae": 9.5,
+      "rmse": 15.87
+    },
+    "8": {
+      "n_test": 41720,
+      "mae": 9.77,
+      "rmse": 16.26
+    },
+    "9": {
+      "n_test": 41715,
+      "mae": 9.97,
+      "rmse": 16.38
+    },
+    "10": {
+      "n_test": 41710,
+      "mae": 10.11,
+      "rmse": 16.51
+    },
+    "11": {
+      "n_test": 41705,
+      "mae": 10.22,
+      "rmse": 16.74
+    },
+    "12": {
+      "n_test": 41700,
+      "mae": 10.34,
+      "rmse": 16.97
+    },
+    "13": {
+      "n_test": 41695,
+      "mae": 10.5,
+      "rmse": 17.16
+    },
+    "14": {
+      "n_test": 41690,
+      "mae": 10.62,
+      "rmse": 17.14
+    },
+    "15": {
+      "n_test": 41685,
+      "mae": 10.79,
+      "rmse": 17.44
+    },
+    "16": {
+      "n_test": 41680,
+      "mae": 10.85,
+      "rmse": 17.6
+    },
+    "17": {
+      "n_test": 41675,
+      "mae": 10.88,
+      "rmse": 17.72
+    },
+    "18": {
+      "n_test": 41670,
+      "mae": 10.96,
+      "rmse": 17.94
+    },
+    "19": {
+      "n_test": 41665,
+      "mae": 11.01,
+      "rmse": 18.03
+    },
+    "20": {
+      "n_test": 41660,
+      "mae": 11.05,
+      "rmse": 18.08
+    },
+    "21": {
+      "n_test": 41655,
+      "mae": 11.12,
+      "rmse": 18.15
+    },
+    "22": {
+      "n_test": 41650,
+      "mae": 11.17,
+      "rmse": 18.23
+    },
+    "23": {
+      "n_test": 41645,
+      "mae": 11.18,
+      "rmse": 18.2
+    },
+    "24": {
+      "n_test": 41640,
+      "mae": 11.41,
+      "rmse": 18.5
+    },
+    "25": {
+      "n_test": 41635,
+      "mae": 11.62,
+      "rmse": 18.64
+    },
+    "26": {
+      "n_test": 41630,
+      "mae": 11.86,
+      "rmse": 18.92
+    },
+    "27": {
+      "n_test": 41625,
+      "mae": 12.09,
+      "rmse": 19.27
+    },
+    "28": {
+      "n_test": 41620,
+      "mae": 12.33,
+      "rmse": 19.67
+    },
+    "29": {
+      "n_test": 41615,
+      "mae": 12.46,
+      "rmse": 19.84
+    },
+    "30": {
+      "n_test": 41610,
+      "mae": 12.66,
+      "rmse": 20.09
+    },
+    "31": {
+      "n_test": 41605,
+      "mae": 12.73,
+      "rmse": 20.2
+    },
+    "32": {
+      "n_test": 41600,
+      "mae": 12.79,
+      "rmse": 20.29
+    },
+    "33": {
+      "n_test": 41595,
+      "mae": 12.9,
+      "rmse": 20.44
+    },
+    "34": {
+      "n_test": 41590,
+      "mae": 12.99,
+      "rmse": 20.57
+    },
+    "35": {
+      "n_test": 41585,
+      "mae": 13.06,
+      "rmse": 20.68
+    },
+    "36": {
+      "n_test": 41580,
+      "mae": 13.1,
+      "rmse": 20.76
+    },
+    "37": {
+      "n_test": 41575,
+      "mae": 13.14,
+      "rmse": 20.77
+    },
+    "38": {
+      "n_test": 41570,
+      "mae": 13.2,
+      "rmse": 20.83
+    },
+    "39": {
+      "n_test": 41565,
+      "mae": 13.3,
+      "rmse": 20.98
+    },
+    "40": {
+      "n_test": 41560,
+      "mae": 13.4,
+      "rmse": 21.13
+    },
+    "41": {
+      "n_test": 41555,
+      "mae": 13.39,
+      "rmse": 21.16
+    },
+    "42": {
+      "n_test": 41550,
+      "mae": 13.39,
+      "rmse": 21.16
+    },
+    "43": {
+      "n_test": 41545,
+      "mae": 13.4,
+      "rmse": 21.16
+    },
+    "44": {
+      "n_test": 41540,
+      "mae": 13.46,
+      "rmse": 21.19
+    },
+    "45": {
+      "n_test": 41535,
+      "mae": 13.53,
+      "rmse": 21.26
+    },
+    "46": {
+      "n_test": 41530,
+      "mae": 13.45,
+      "rmse": 21.17
+    },
+    "47": {
+      "n_test": 41525,
+      "mae": 13.49,
+      "rmse": 21.22
+    },
+    "48": {
+      "n_test": 41520,
+      "mae": 13.51,
+      "rmse": 21.18
+    }
+  },
+  "by_city_h24": {
+    "Delhi": {
+      "n": 8328,
+      "xgboost_mae": 22.84,
+      "persistence_mae": 27.09
+    },
+    "Mumbai": {
+      "n": 8328,
+      "xgboost_mae": 9.01,
+      "persistence_mae": 9.29
+    },
+    "Navi Mumbai": {
+      "n": 8328,
+      "xgboost_mae": 9.22,
+      "persistence_mae": 9.93
+    },
+    "Pune": {
+      "n": 8328,
+      "xgboost_mae": 6.96,
+      "persistence_mae": 7.44
+    },
+    "Thane": {
+      "n": 8328,
+      "xgboost_mae": 9.05,
+      "persistence_mae": 9.29
+    }
+  },
+  "feature_importance_gain": [
+    {
+      "feature": "lag_1",
+      "gain": 435429.5
+    },
+    {
+      "feature": "lag_2",
+      "gain": 204838.0
+    },
+    {
+      "feature": "roll_mean_6",
+      "gain": 198644.9
+    },
+    {
+      "feature": "lag_24",
+      "gain": 31732.7
+    },
+    {
+      "feature": "wind_speed_10m",
+      "gain": 27322.6
+    },
+    {
+      "feature": "temperature_2m",
+      "gain": 25589.0
+    },
+    {
+      "feature": "city_Delhi",
+      "gain": 24221.2
+    },
+    {
+      "feature": "precipitation",
+      "gain": 23419.9
+    },
+    {
+      "feature": "city_Pune",
+      "gain": 21421.4
+    },
+    {
+      "feature": "wind_dir_cos",
+      "gain": 18261.9
+    }
+  ]
+}
