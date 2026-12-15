@@ -6,6 +6,7 @@ is copied from the same JSON the dashboard reads at runtime.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -47,7 +48,8 @@ def main() -> int:
     for key, val in values.items():
         html = html.replace(key, val)
 
-    left = [k for k in values if k in html]
+    # Catch any placeholder-shaped token, including a typo not present in `values`.
+    left = sorted(set(re.findall(r"__[A-Z][A-Z0-9_]*__", html)))
     if left:
         raise SystemExit(f"unreplaced placeholders: {left}")
 

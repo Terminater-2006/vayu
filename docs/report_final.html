@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Vayu — SDG Capstone Report</title>
+<title>Vayu — Project Submission</title>
 <style>
   @page { size: A4; margin: 18mm 16mm; }
   * { box-sizing: border-box; }
@@ -17,12 +17,13 @@
     border-bottom: 1.5pt solid #0f766e; color: #0b3b36;
     page-break-after: avoid;
   }
-  h3 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #0b3b36; }
+  h3 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #0b3b36; page-break-after: avoid; }
   p { margin: 0 0 7pt; text-align: justify; }
   ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
   li { margin-bottom: 3pt; }
   small { font-size: 9pt; color: #4b5563; }
   code { font-family: Consolas, monospace; font-size: 9pt; background: #f1f5f9; padding: 1pt 3pt; }
+  a { color: #0b3b36; }
 
   .title { page-break-after: always; padding-top: 40mm; }
   .title .tag {
@@ -35,17 +36,25 @@
   .meta td { padding: 3pt 14pt 3pt 0; vertical-align: top; }
   .meta td:first-child { color: #6b7280; }
 
+  .project-title {
+    font: 700 17pt/1.3 "Segoe UI", Arial, sans-serif;
+    color: #0b3b36; margin: 2pt 0 8pt;
+  }
+
   table.data {
     width: 100%; border-collapse: collapse; font-family: "Segoe UI", Arial, sans-serif;
     font-size: 9pt; margin: 6pt 0 10pt;
   }
   table.data th, table.data td {
-    text-align: left; padding: 4pt 6pt; border-bottom: .5pt solid #d7dee5;
+    text-align: left; vertical-align: top; padding: 4pt 6pt;
+    border-bottom: .5pt solid #d7dee5;
   }
   table.data th { background: #f2f6f9; font-size: 8pt; text-transform: uppercase; letter-spacing: .04em; }
+  table.data thead { display: table-header-group; }
   table.data th.unit { text-transform: none; }
   table.data td.num, table.data th.num { text-align: right; }
   table.data tr.best td { background: #ecfdf5; font-weight: 700; }
+  table.data td.url { word-break: break-all; font-size: 8.5pt; }
 
   .callout {
     border-left: 3pt solid #0f766e; background: #f6fbfa;
@@ -61,10 +70,14 @@
   figure.phone img { width: 82mm; max-height: none; }
   figcaption {
     font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt;
-    color: #4b5563; margin-top: 4pt;
+    color: #4b5563; margin-top: 4pt; text-align: left;
   }
   figcaption b { color: #111827; }
   .pagebreak { page-break-before: always; }
+  .keep { page-break-inside: avoid; break-inside: avoid; }
+  .links { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.5pt; line-height: 1.45; }
+  .links li { margin-bottom: 6pt; }
+  .links a { word-break: break-word; }
   .kv { font-family: "Segoe UI", Arial, sans-serif; font-size: 9pt; }
   .kv b { color: #0b3b36; }
 </style>
@@ -86,72 +99,68 @@
   </table>
 </div>
 
-<h2>1. SDG selected and why</h2>
+<h2>1. Project Title</h2>
 
-<p><b>Primary: SDG 11, Sustainable Cities and Communities — target 11.6.</b> Target 11.6 commits
-signatories to reduce the adverse environmental impact of cities, and its official indicator
-<b>11.6.2</b> is literally "annual mean levels of fine particulate matter (PM<sub>2.5</sub>) in cities".
-Air quality is therefore not a tangential city issue under SDG 11 — it is the measurement the goal
-is scored on.</p>
+<p class="project-title">Vayu — 48-Hour PM<sub>2.5</sub> Forecast and Action Advisory for Mumbai</p>
 
-<p>Mumbai makes the choice concrete. The city is a dense coastal metropolis where winter
-temperature inversions trap pollutants close to the surface, construction dust is continuous, and
-road transport dominates emissions. During the months this project was built, hourly
-PM<sub>2.5</sub> in Mumbai repeatedly sat several times above the WHO 2021 annual guideline of
-5 µg/m³ — a guideline that Mumbai, like most large Indian cities, exceeds by an order of
+<p><b>Vayu</b> (Sanskrit for wind or air) is a web application that forecasts fine particulate
+matter, PM<sub>2.5</sub>, 48 hours ahead for Mumbai and four neighbouring cities, states how accurate
+that forecast actually is, and converts it into a plain-language health advisory. It is submitted as
+an SDG capstone under <b>SDG 11</b> (Sustainable Cities and Communities) with a public-health link to
+<b>SDG 3</b> (Good Health and Well-being).</p>
+
+<h2>2. Project Objective &amp; Description</h2>
+
+<h3>2.1 Objective and SDG alignment</h3>
+
+<p><b>Primary: SDG 11, target 11.6.</b> Target 11.6 commits signatories to reduce the adverse
+environmental impact of cities, and its official indicator <b>11.6.2</b> is literally "annual mean
+levels of fine particulate matter (PM<sub>2.5</sub>) in cities". Air quality is not a tangential city
+issue under SDG 11 — it is the measurement the goal is scored on.</p>
+
+<p>Mumbai makes the choice concrete. It is a dense coastal metropolis where winter temperature
+inversions trap pollutants near the surface, construction dust is continuous, and road transport
+dominates emissions. Hourly PM<sub>2.5</sub> repeatedly sits several times above the WHO 2021 annual
+guideline of 5 µg/m³ — a guideline that Mumbai, like most large Indian cities, exceeds by an order of
 magnitude.</p>
 
-<p><b>Secondary: SDG 3, Good Health and Well-being — target 3.9.</b> Target 3.9 calls for
-substantially reducing deaths and illness from air pollution. PM<sub>2.5</sub> particles are small
-enough to cross into the bloodstream, and are linked to asthma, COPD, cardiovascular disease and
-reduced life expectancy. The health consequence is what makes the forecast actionable rather than
-merely informative.</p>
+<p><b>Secondary: SDG 3, target 3.9.</b> Target 3.9 calls for substantially reducing deaths and
+illness from air pollution. PM<sub>2.5</sub> particles are small enough to cross into the bloodstream
+and are linked to asthma, COPD, cardiovascular disease and reduced life expectancy. That health
+consequence is what makes a forecast actionable rather than merely informative.</p>
+
+<p><b>The gap.</b> Citizens can find out the air quality <i>right now</i>. They cannot reliably find
+out what it will be in the next 24 hours — the horizon at which personal decisions are actually made:
+whether to run outdoors in the morning, whether to send a child to school with a mask, whether an
+elderly parent with asthma should go out at all. Public dashboards are retrospective, they rarely
+translate a number into an action, and where forecasts exist they usually arrive without a measured
+error, so a user cannot judge whether to trust them.</p>
 
 <div class="callout">
-  <p>SDG 11.6 asks <i>how bad is the air</i>. SDG 3.9 asks <i>what does that do to people</i>.
-  A dashboard that only reports the current AQI answers the first question and leaves the second
-  unanswered — which is precisely the gap this project targets.</p>
+  <p><b>Objective.</b> Build a city-scale PM<sub>2.5</sub> forecast for Mumbai that is accurate at a
+  24-hour horizon, states its own error against honest baselines, and converts that forecast into a
+  concrete daily action plan.</p>
 </div>
 
-<h2>2. Problem statement</h2>
+<h3>2.2 What Vayu does</h3>
 
-<p>Citizens in Mumbai can find out the air quality <i>right now</i>. They cannot reliably find out
-what it will be in the next 24 hours, which is the horizon at which personal decisions are actually
-made: whether to run outdoors in the morning, whether to send a child to school with a mask, whether
-to keep windows open overnight, whether an elderly parent with asthma should go out at all.</p>
+<p>Vayu is a static web dashboard backed by a trained machine-learning model. It forecasts
+PM<sub>2.5</sub> for the next 48 hours across five cities — Mumbai, Thane, Navi Mumbai, Pune and
+Delhi — reports what the model actually achieves on a held-out year, and turns the forecast into a
+rule-based health advisory with a recommended outdoor window.</p>
 
-<p>Three specific gaps motivate this project.</p>
+<p>Every screen is organised around three questions a resident actually asks: <i>how bad is the air
+now</i>, <i>when does it get worse</i>, and <i>what should I do about it today</i>. The current
+reading, the next-24-hour peak, the cleanest three-hour window, the uncertainty band and the
+model-versus-baseline comparison are all on one page, with no login and no backend.</p>
 
-<ol>
-  <li><b>Reporting is retrospective.</b> Most public dashboards display a measurement and a colour
-  band. By the time a "Very Unhealthy" reading appears, the exposure has already happened. There is
-  no forward view, so there is no opportunity to avoid exposure.</li>
-  <li><b>Data is not translated into action.</b> An AQI of 180 is a number. "Do not run outdoors
-  between 06:00 and 09:00, and the cleanest three-hour window today is 15:00 to 18:00" is a
-  decision. The gap between the two is the entire practical value of an air-quality system.</li>
-  <li><b>Model accuracy is rarely stated.</b> Where forecasts are published, they usually arrive
-  without any measured error, so a user has no way to judge whether to trust them. A forecast
-  without a stated error is an assertion, not a measurement.</li>
-</ol>
+<h3>2.3 How it works</h3>
 
-<p>The problem statement is therefore: <b>build a city-scale PM<sub>2.5</sub> forecast for Mumbai
-that is accurate at a 24-hour horizon, states its own error against honest baselines, and converts
-that forecast into a concrete daily action plan.</b></p>
-
-<h2>3. Proposed solution</h2>
-
-<p><b>Vayu</b> is a static web dashboard backed by a trained machine-learning model. It forecasts
-PM<sub>2.5</sub> for the next 48 hours across five cities, reports what the model actually achieves
-on a held-out year, and turns the forecast into a rule-based health advisory with a recommended
-outdoor window.</p>
-
-<h3>3.1 Architecture</h3>
-
-<p>The system is deliberately split into an offline training stage and a static serving stage, with
-no live backend.</p>
+<p>The system is deliberately split into an offline training stage and a static serving stage. There
+is no live backend at request time.</p>
 
 <table class="data">
-  <tr><th>Stage</th><th>What happens</th><th>Where</th></tr>
+  <thead><tr><th>Stage</th><th>What happens</th><th>Where</th></tr></thead>
   <tr>
     <td>Ingest</td>
     <td>Hourly PM<sub>2.5</sub> and meteorology pulled for 5 cities, 2023-01-01 to present
@@ -175,51 +184,34 @@ no live backend.</p>
   </tr>
 </table>
 
-<p>This design has a deliberate consequence: the site is a set of static files, so it cannot cold-start,
-cannot rate-limit a user, and costs nothing to host. The model is the only moving part, and it is
-reproducible with one command.</p>
-
-<h3>3.2 Why direct multi-horizon models</h3>
-
 <p>A single model asked to recurse forward 48 hours accumulates its own error at every step. Instead,
-48 separate models are trained, one for each horizon <i>h</i> = 1…48. Each model predicts directly
-from features known at the forecast origin to the target hour, so an error at +1h cannot propagate
-into the +2h prediction. This also gives a genuine per-horizon error estimate, which is what the
-uncertainty band in the chart is built from.</p>
+<b>48 separate models</b> are trained, one for each horizon <i>h</i> = 1…48. Each model predicts
+directly from features known at the forecast origin to the target hour, so an error at +1h cannot
+propagate into the +2h prediction. This also yields a genuine per-horizon error estimate, which is
+what the uncertainty band in the chart is built from.</p>
 
-<h3>3.3 Features</h3>
+<p>The features are deliberately limited to what would genuinely be available at prediction time:</p>
 
 <ul>
   <li><b>Autoregressive:</b> PM<sub>2.5</sub> at lags 1, 2, 3, 6, 12 and 24 hours; 6-hour and
   24-hour rolling means; 24-hour rolling standard deviation.</li>
-  <li><b>Meteorology at the target hour:</b> temperature, relative humidity, wind speed,
-  wind direction (as sine/cosine), precipitation, surface pressure.</li>
-  <li><b>Calendar:</b> hour-of-day (sine/cosine), month, day of week, weekend flag.</li>
+  <li><b>Meteorology at the target hour:</b> temperature, relative humidity, wind speed, wind
+  direction (as sine/cosine), precipitation and surface pressure — taken from the weather forecast
+  for that hour, not the origin hour, so training and live inference see the same information.</li>
+  <li><b>Calendar:</b> hour-of-day (sine/cosine), month, day of week and a weekend flag.</li>
   <li><b>City identity:</b> one-hot encoding across the five cities, letting one pooled model learn
   city-specific baselines while sharing the underlying dynamics.</li>
 </ul>
 
-<p>Meteorological features are taken at the <i>target</i> hour, not the origin hour, because
-Open-Meteo publishes weather forecasts for the same horizon as the air-quality forecast. This keeps
-training and inference consistent: both use the weather forecast that would genuinely be available
-at prediction time.</p>
+<p>The model is scored on a strictly chronological holdout — the whole of 2026-01-01 to
+2026-12-14, which it never sees during training — against three reproducible naive baselines:
+persistence (tomorrow equals today), a weekly seasonal naive (the same hour one week earlier) and a
+24-hour rolling mean. The results are reported in section 6.</p>
 
-<h3>3.4 Honest evaluation</h3>
-
-<p>The model is scored on a strictly chronological holdout — the entire year from
-2026-01-01 to 2026-12-14 — which it never sees during training. It is compared against
-three naive baselines that any reviewer can reproduce:</p>
-
-<ul>
-  <li><b>Persistence:</b> tomorrow's PM<sub>2.5</sub> equals today's.</li>
-  <li><b>Seasonal naive:</b> the value at the same hour one week earlier.</li>
-  <li><b>24-hour rolling mean:</b> the average of the last 24 hours.</li>
-</ul>
-
-<h2>4. Features</h2>
+<h3>2.4 Key features</h3>
 
 <table class="data">
-  <tr><th>Feature</th><th>What the user gets</th></tr>
+  <thead><tr><th>Feature</th><th>What the user gets</th></tr></thead>
   <tr>
     <td><b>Live network overview</b></td>
     <td>Current AQI and PM<sub>2.5</sub> for Mumbai, Thane, Navi Mumbai, Pune and Delhi in a single
@@ -251,91 +243,202 @@ three naive baselines that any reviewer can reproduce:</p>
   </tr>
 </table>
 
-<h2>5. Tech stack</h2>
+<h2>3. Technologies Used</h2>
+
+<p>Every technology below is used in the shipped system. Nothing in this table is aspirational.</p>
 
 <table class="data">
-  <tr><th>Layer</th><th>Choice</th><th>Reason</th></tr>
-  <tr><td>Data source</td><td>Open-Meteo air-quality API (CAMS) + forecast API</td>
-      <td>One provider for both training and serving, so there is no distribution shift between
-      the data the model learned from and the data it runs on.</td></tr>
-  <tr><td>Training</td><td>Python 3.14, pandas 3.0, NumPy 2.5</td>
-      <td>Fast enough to rebuild the whole dataset and model set in minutes.</td></tr>
-  <tr><td>Model</td><td>XGBoost 3.4.1 (gradient-boosted trees)</td>
-      <td>Strong on tabular data with mixed scales and missing values; no normalisation needed;
-      fast to refit 48 times.</td></tr>
-  <tr><td>Front end</td><td>HTML, CSS, vanilla JavaScript</td>
-      <td>No build step, no framework runtime, nothing to break on a static host.</td></tr>
-  <tr><td>Visualisation</td><td>Chart.js 4.4, Leaflet 1.9</td>
-      <td>Both load from CDN; the Content-Security-Policy allowlists only these hosts.</td></tr>
-  <tr><td>Hosting</td><td>GitHub Pages</td>
-      <td>Free, versioned with the code, no server to keep alive.</td></tr>
+  <thead><tr><th>Technology</th><th>Role in Vayu</th><th>Why this choice</th></tr></thead>
+  <tr>
+    <td><b>Open-Meteo Air Quality API (CAMS)</b></td>
+    <td>Source of historical and live PM<sub>2.5</sub> for all five cities.</td>
+    <td>One provider for training and serving, so there is no distribution shift between the data
+    the model learned from and the data it runs on. Free, no API key.</td>
+  </tr>
+  <tr>
+    <td><b>Open-Meteo Forecast API</b></td>
+    <td>Target-hour weather features: temperature, humidity, wind, precipitation, pressure.</td>
+    <td>Publishes forecasts at the same 48-hour horizon as the air-quality forecast, keeping the
+    feature contract honest.</td>
+  </tr>
+  <tr>
+    <td><b>Python 3.14</b></td>
+    <td>Whole data and modelling pipeline.</td>
+    <td>Fast enough to rebuild the dataset and all 48 models in minutes.</td>
+  </tr>
+  <tr>
+    <td><b>pandas 3.0, NumPy 2.5</b></td>
+    <td>Time-series alignment, lag and rolling features, chronological split.</td>
+    <td>Vectorised feature construction and a clear, auditable holdout boundary.</td>
+  </tr>
+  <tr>
+    <td><b>XGBoost 3.4.1</b></td>
+    <td>48 gradient-boosted regression trees, one per forecast horizon.</td>
+    <td>Strong on tabular data with mixed scales and missing values, no normalisation needed, fast
+    to refit 48 times.</td>
+  </tr>
+  <tr>
+    <td><b>joblib</b></td>
+    <td>Persists the 48 trained models as one artifact.</td>
+    <td>Standard, compact serialisation for scikit-learn-style estimators.</td>
+  </tr>
+  <tr>
+    <td><b>HTML5, CSS3, vanilla JavaScript</b></td>
+    <td>Single-page dashboard, data fetch, city selection and advisory rendering.</td>
+    <td>No build step, no framework runtime, nothing to break on a static host.</td>
+  </tr>
+  <tr>
+    <td><b>Chart.js 4.4</b></td>
+    <td>Observed-versus-forecast chart with the uncertainty band.</td>
+    <td>Drawn from the browser with no server-rendered images; the band is computed from
+    <code>metrics.json</code> at runtime.</td>
+  </tr>
+  <tr>
+    <td><b>Leaflet 1.9, OpenStreetMap</b></td>
+    <td>Interactive city map with AQI-coloured markers.</td>
+    <td>Lightweight, no API key, and the tile layer is allowlisted in the Content-Security-Policy.</td>
+  </tr>
+  <tr>
+    <td><b>Git, GitHub, GitHub Pages</b></td>
+    <td>Version control, public source hosting and static deployment.</td>
+    <td>Free, versioned with the code, no server to keep alive.</td>
+  </tr>
+  <tr>
+    <td><b>Headless Chrome</b></td>
+    <td>Captures the screenshots and prints this report to PDF.</td>
+    <td>Produces the document from the same HTML the reviewer can inspect, with metrics injected
+    programmatically rather than typed by hand.</td>
+  </tr>
 </table>
 
-<p>The Content-Security-Policy in <code>index.html</code> restricts scripts to self and unpkg, and
-network access to self plus the two Open-Meteo hosts. The application has no API keys, no secrets,
-and no server-side component, so there is no credential to leak.</p>
+<p>No API keys, no secrets, no server-side component: there is nothing to leak.</p>
 
-<h2>6. Screenshots</h2>
+<div class="pagebreak"></div>
+
+<h2>4. Screenshots with Explanation</h2>
+
+<p>All screenshots are real captures of the running application, not mockups. Desktop views were
+captured at 1440 px width; the phone view at a true 390 px viewport. Each figure is followed by an
+explanation of what it shows and why it matters.</p>
 
 <figure>
   <img src="figures/fig1_overview.png" alt="Vayu overview for Mumbai">
-  <figcaption><b>Figure 1 — Overview.</b> Mumbai selected. Current AQI and PM<sub>2.5</sub>,
-  next-24h peak, best outdoor window, live weather, and the 72h observed + 48h forecast chart with
-  its uncertainty band.</figcaption>
+  <figcaption><b>Figure 1 — Overview (Mumbai).</b> The rail lists all five cities with their current
+  AQI, and the four cards summarise PM<sub>2.5</sub> now (60.5 µg/m³), the next-24-hour peak (66.9
+  at 12:00, Unhealthy), the best outdoor window (19:00–21:00) and live weather. The chart joins 72
+  hours of observed PM<sub>2.5</sub> to the 48-hour forecast (dashed) with a shaded band of
+  ±1.28 × per-horizon holdout RMSE; the forecast continues from the last observation instead of
+  restarting. This one screen answers how bad the air is, when it gets worse, and when to go
+  outside.</figcaption>
 </figure>
 
 <figure>
   <img src="figures/fig2_advisory.png" alt="Advisory and model performance panels">
-  <figcaption><b>Figure 2 — Advisory and model performance.</b> The rule-based health instruction
-  for the forecast peak, the recommended outdoor window, and the holdout comparison against three
-  baselines, read directly from <code>metrics.json</code>.</figcaption>
+  <figcaption><b>Figure 2 — Advisory and model performance.</b> The advisory converts the forecast
+  peak into one plain instruction — here Unhealthy: avoid outdoor exercise and keep windows closed
+  during peak hours — and names the quietest three-hour window. Beside it, the performance panel
+  reads <code>metrics.json</code> at runtime: XGBoost 11.41 MAE against persistence 12.61, weekly
+  seasonal naive 19.39 and 24-hour rolling mean 14.89, with the top five features by gain. Showing
+  the comparison, not just the winning score, lets a user judge how much to trust the
+  forecast.</figcaption>
 </figure>
 
 <div class="pagebreak"></div>
 
 <figure>
   <img src="figures/fig3_delhi.png" alt="Delhi view">
-  <figcaption><b>Figure 3 — Delhi view.</b> The same model applied to a second city with a very
-  different pollution regime, demonstrating that one pooled model generalises across the network
-  rather than overfitting Mumbai.</figcaption>
+  <figcaption><b>Figure 3 — Delhi view.</b> The same pooled model applied to a very different
+  regime: current PM<sub>2.5</sub> is 29.8 µg/m³, but the forecast peaks at 159.1 the next morning
+  and reaches roughly 214 within 48 hours, visible as the sharp rise after the join. Delhi's winter
+  swings are exactly where a learned model earns its keep; on the holdout it improves MAE from 27.09
+  (persistence) to 22.84. The figure shows the model generalises across the network rather than
+  overfitting Mumbai.</figcaption>
 </figure>
 
 <figure>
   <img src="figures/fig4_citymap.png" alt="City map">
-  <figcaption><b>Figure 4 — City map.</b> The selected city marked and coloured by current AQI
-  category. Selecting any city in the rail re-centres the map and lists all five cities for
-  comparison.</figcaption>
+  <figcaption><b>Figure 4 — City map.</b> The selected city is drawn as a marker coloured by its
+  current AQI category, with a popup showing PM<sub>2.5</sub>, AQI and band (Mumbai: 60.5 µg/m³,
+  AQI 154, Unhealthy). Choosing another city in the rail re-centres the map and moves the highlight.
+  It provides the geographic context a single-city dashboard lacks and makes the five-city network
+  legible at a glance.</figcaption>
 </figure>
 
 <div class="pagebreak"></div>
 
 <figure class="phone">
   <img src="figures/fig5_mobile.png" alt="Mobile layout">
-  <figcaption><b>Figure 5 — Mobile layout.</b> The rail collapses to a horizontal city selector and
-  the cards reflow to two columns, so the forecast remains readable on a phone — the device most
-  people would actually check before going outside.</figcaption>
+  <figcaption><b>Figure 5 — Mobile layout (390 px).</b> The rail wraps into a two-row city selector,
+  the summary cards reflow to two columns, the chart drops to four time ticks, and the advisory,
+  performance table and map stack vertically with no horizontal scrolling. This matters because the
+  decision the app supports — whether to go outside now — is usually made on a phone.</figcaption>
 </figure>
 
-<h2>7. GitHub repository</h2>
+<div class="pagebreak"></div>
 
-<p>The complete source — data pipeline, training scripts, trained-model export, front end and this
-report — is public at:</p>
+<h2>5. Project Links</h2>
 
-<p class="kv"><b>https://github.com/Terminater-2006/vayu</b></p>
+<p>Everything needed to use, inspect, run or verify the project:</p>
 
-<p>The deployed application is at
-<b>https://terminater-2006.github.io/vayu/</b>. The repository includes the saved forecast
-(<code>forecast.json</code>) and the holdout metrics (<code>metrics.json</code>) that every number in
-this report is derived from, so the claims are checkable rather than asserted.</p>
+<h3>5.1 Application and project files</h3>
 
-<h2>8. Results and honest limitations</h2>
+<ul class="links">
+  <li><b>Live application</b> — <a href="https://terminater-2006.github.io/vayu/">https://terminater-2006.github.io/vayu/</a><br>
+  The deployed dashboard; no login or install required.</li>
+  <li><b>GitHub repository</b> — <a href="https://github.com/Terminater-2006/vayu">https://github.com/Terminater-2006/vayu</a><br>
+  All source, the saved forecast (<code>forecast.json</code>), the holdout metrics
+  (<code>metrics.json</code>), screenshots and this report.</li>
+  <li><b>This report (PDF)</b> — <a href="https://github.com/Terminater-2006/vayu/blob/master/SDG_Vayu_Aditya%20manchare.pdf">SDG_Vayu_Aditya manchare.pdf</a><br>
+  The submitted document, at the repository root.</li>
+  <li><b>Data and training code</b> — <a href="https://github.com/Terminater-2006/vayu/tree/master/ml">github.com/Terminater-2006/vayu/tree/master/ml</a><br>
+  Ingest, 48-horizon training, evaluation and forecast export scripts; reproducible with
+  <code>requirements.txt</code>.</li>
+  <li><b>Screenshots</b> — <a href="https://github.com/Terminater-2006/vayu/tree/master/docs/figures">github.com/Terminater-2006/vayu/tree/master/docs/figures</a><br>
+  The five full-resolution figures used in this report.</li>
+</ul>
+
+<h3>5.2 Reference links</h3>
+
+<ul class="links">
+  <li><b>UN SDG 11</b> — <a href="https://sdgs.un.org/goals/goal11">https://sdgs.un.org/goals/goal11</a><br>
+  Goal page for Sustainable Cities and Communities.</li>
+  <li><b>SDG indicator 11.6.2</b> — <a href="https://unstats.un.org/sdgs/metadata/?Text=&amp;Goal=11&amp;Target=11.6">https://unstats.un.org/sdgs/metadata/?Text=&amp;Goal=11&amp;Target=11.6</a><br>
+  Official metadata defining the PM<sub>2.5</sub> indicator this project reports on.</li>
+  <li><b>WHO 2021 air quality guidelines</b> — <a href="https://www.who.int/publications/i/item/9789240034228">https://www.who.int/publications/i/item/9789240034228</a><br>
+  The 5 µg/m³ annual PM<sub>2.5</sub> guideline used as the health reference.</li>
+  <li><b>Open-Meteo air quality API</b> — <a href="https://open-meteo.com/en/docs/air-quality-api">https://open-meteo.com/en/docs/air-quality-api</a><br>
+  Documentation for the CAMS-backed data source.</li>
+  <li><b>Copernicus CAMS</b> — <a href="https://atmosphere.copernicus.eu/">https://atmosphere.copernicus.eu/</a><br>
+  The underlying atmospheric composition service.</li>
+</ul>
+
+<p><b>Reproducing the build.</b> <code>pip install -r requirements.txt</code>, then
+<code>python ml/fetch_history.py</code>, <code>python ml/train.py</code> and
+<code>python ml/export_forecast.py</code>; serve the repository root with any static file server.
+Training writes <code>metrics.json</code> and <code>forecast.json</code>, the same files the deployed
+page reads.</p>
+
+<p><b>Video walkthrough.</b> None is included; the live application is the walkthrough. A short
+screen recording can be added if the submission requires one.</p>
+
+<div class="pagebreak"></div>
+
+<h2>6. Conclusion &amp; Summary</h2>
+
+<h3>6.1 Outcomes</h3>
+
+<p>Vayu meets its objective. It ships a 48-hour PM<sub>2.5</sub> forecast for five cities, states its
+error against three reproducible baselines, and turns the forecast into a daily action. The model is
+scored on <b>41,640</b> holdout hours (2026-01-01 to 2026-12-14):</p>
 
 <table class="data">
+  <thead>
   <tr>
     <th>Model (+24h)</th>
     <th class="num unit">MAE (µg/m³)</th>
     <th class="num unit">RMSE (µg/m³)</th>
   </tr>
+  </thead>
   <tr class="best"><td>XGBoost, 48 direct models</td>
       <td class="num">11.41</td><td class="num">18.5</td></tr>
   <tr><td>Persistence</td>
@@ -346,18 +449,20 @@ this report is derived from, so the claims are checkable rather than asserted.</
       <td class="num">14.89</td><td class="num">23.65</td></tr>
 </table>
 
-<p class="kv">Scored on <b>41,640</b> holdout hours (2026-01-01 to 2026-12-14).
-The model reduces MAE against persistence by <b>9.5%</b>.</p>
+<p class="kv">Scored on <b>41,640</b> holdout hours. The model reduces MAE against persistence by
+<b>9.5%</b> and beats all three baselines.</p>
 
-<h3>8.1 Per-city accuracy at +24h</h3>
+<h3>6.2 Per-city accuracy at +24h</h3>
 
 <table class="data">
+  <thead>
   <tr>
     <th>City</th>
     <th class="num">XGBoost MAE</th>
     <th class="num">Persistence MAE</th>
     <th class="num">Improvement</th>
   </tr>
+  </thead>
   <tr><td>Delhi</td><td class="num">22.84</td><td class="num">27.09</td><td class="num">15.7%</td></tr>
   <tr><td>Mumbai</td><td class="num">9.01</td><td class="num">9.29</td><td class="num">3.0%</td></tr>
   <tr><td>Thane</td><td class="num">9.05</td><td class="num">9.29</td><td class="num">2.6%</td></tr>
@@ -365,43 +470,67 @@ The model reduces MAE against persistence by <b>9.5%</b>.</p>
   <tr><td>Pune</td><td class="num">6.96</td><td class="num">7.44</td><td class="num">6.5%</td></tr>
 </table>
 
-<p>Delhi is the hardest city in absolute terms and also the one where the model adds the most: its
-winter PM<sub>2.5</sub> swings far more violently than Mumbai's, which is exactly where a learned
-model has room to beat persistence. In Mumbai the margin is narrow because coastal dispersion keeps
-hour-to-hour changes small, so persistence is already a good forecast.</p>
+<p>Delhi is the hardest city in absolute terms and also where the model adds the most: its winter
+PM<sub>2.5</sub> swings far more violently than Mumbai's, which is exactly where a learned model has
+room to beat persistence. In Mumbai the margin is narrow because coastal dispersion keeps hour-to-hour
+changes small, so persistence is already a good forecast. The model wins in every city — the claim is
+not carried by one outlier.</p>
 
-<p><b>Limitations stated plainly.</b> The training target is CAMS reanalysis, not CPCB ground-station
-measurement, so the model learns the spatial average of a grid cell rather than the reading at a
-particular roadside monitor. Boundary-layer height — a strong physical driver of winter inversion —
-was requested from the archive but returned entirely null, so it was dropped rather than imputed.
-The model assumes the weather forecast at the target hour is available at prediction time, which is
-true for Open-Meteo but would need to be verified against any other weather source before
-substitution. Mumbai and Thane also fall inside the same CAMS grid cell, so their <i>current</i>
-readings can coincide; the model still separates their forecasts through the target-hour
-meteorology and the city term. Finally, the 9.5% margin over persistence at +24h is a real but
-modest gain — this is a useful forecast, not a solved problem.</p>
+<h3>6.3 Key learnings</h3>
 
-<div class="pagebreak"></div>
+<ul>
+  <li><b>Direct multi-horizon beats recursion for accountability.</b> Training one model per horizon
+  stops errors compounding and yields the per-horizon error estimate the uncertainty band needs. A
+  recursive model would have produced a forecast with no honest way to say how wrong it might be.</li>
+  <li><b>Train/serve consistency is a correctness requirement.</b> Features must use only what is
+  available at the forecast origin. Target-hour weather comes from the forecast API, not reanalysis,
+  and one data provider is used end to end; a mismatch here silently degrades a model that looks
+  fine offline.</li>
+  <li><b>Baselines are the credibility layer.</b> Persistence is genuinely strong in coastal Mumbai
+  (9.29 vs 9.01 MAE), and saying so is more useful than hiding it. Reporting skill against a baseline
+  turns a claim into a measurement.</li>
+  <li><b>Validate data before modelling.</b> An all-null column (boundary-layer height) silently
+  emptied the feature mask and killed training; the fix was to validate columns and fail loudly on an
+  empty split, not to impute a physically important driver.</li>
+  <li><b>Batch inference plus a static site is a legitimate architecture.</b> An hourly forecast does
+  not need a live backend. Precomputed JSON on GitHub Pages means no cold start, no rate limit, no
+  secrets and no hosting cost.</li>
+  <li><b>Presentation is part of the result.</b> One screen that answers "how bad / when worse / when
+  to go out" is worth more than a wall of charts, and the mobile view matters because the decision is
+  usually made on a phone.</li>
+</ul>
 
-<h2>9. Future scope</h2>
+<h3>6.4 Limitations</h3>
+
+<p>The training target is CAMS reanalysis, not CPCB ground-station measurement, so the model learns
+the spatial average of a grid cell rather than the reading at a particular roadside monitor.
+Boundary-layer height — a strong physical driver of winter inversion — was requested from the archive
+but returned entirely null, so it was dropped rather than imputed. The model assumes the weather
+forecast at the target hour is available at prediction time, true for Open-Meteo but not guaranteed
+for another provider. Mumbai and Thane fall inside the same CAMS grid cell, so their <i>current</i>
+readings can coincide; the model still separates their forecasts through target-hour meteorology and
+the city term. Finally, the 9.5% margin over persistence at +24h is a real but modest gain —
+this is a useful forecast, not a solved problem.</p>
+
+<div class="keep">
+<h3>6.5 Future scope</h3>
 
 <ol>
-  <li><b>Ground-truth calibration.</b> Pull CPCB / MPCB station data for Mumbai and fit a small
-  correction from CAMS grid values to station readings, then re-evaluate. This is the single change
-  most likely to improve real-world accuracy.</li>
-  <li><b>Live inference.</b> Move the export step behind a scheduled job or a FastAPI endpoint so
-  the forecast refreshes without a commit, rather than being regenerated offline.</li>
-  <li><b>Longer horizons.</b> Extend beyond 48 hours to a 7-day outlook, where the baselines
-  weaken and the value of a learned model increases.</li>
-  <li><b>Multi-pollutant.</b> PM<sub>10</sub>, NO<sub>2</sub> and ozone are already in the ingested
-  dataset; each has a different chemistry and a different health profile.</li>
-  <li><b>Ward-level resolution.</b> Mumbai's pollution is sharply local — a ward near a construction
-  site is not the city average. Downscaling to ward level is the natural next spatial step.</li>
-  <li><b>Source attribution.</b> Distinguishing traffic, construction dust and transported pollution
-  would let the advisory name a cause, not just a level.</li>
+  <li><b>Ground-truth calibration.</b> Pull CPCB / MPCB station data and fit a correction from CAMS
+  grid values to station readings; this is the single change most likely to improve real-world
+  accuracy.</li>
+  <li><b>Live inference.</b> Move the export step behind a scheduled job or a FastAPI endpoint so the
+  forecast refreshes without a commit.</li>
+  <li><b>Longer horizons and more pollutants.</b> Extend to a 7-day outlook and model PM<sub>10</sub>,
+  NO<sub>2</sub> and ozone, which are already in the ingested dataset and have different chemistry
+  and health profiles.</li>
+  <li><b>Ward-level resolution and source attribution.</b> Mumbai's pollution is sharply local;
+  downscaling to wards and naming whether traffic, construction dust or transported pollution drives
+  a spike would make the advisory more specific.</li>
   <li><b>Alerts and multilingual output.</b> Marathi and Hindi advisories, plus push notifications
   when a threshold is forecast to be crossed.</li>
 </ol>
+</div>
 
 </body>
 </html>
